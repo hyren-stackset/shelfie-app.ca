@@ -45,6 +45,41 @@
     });
   });
 
+
+  /* ---------- iPhone Duo layout morph (works without GSAP) ---------- */
+  var duo = document.getElementById("duo-device");
+  if (duo) {
+    var duoTabs = document.querySelectorAll(".duo-tabs button");
+    var duoSteps = document.querySelectorAll(".duo-step");
+    var callouts = document.querySelectorAll(".callout");
+    var duoOrder = ["phone", "folded", "open"];
+    var duoManual = false;
+    window.setDuoState = function (state) {
+      duoOrder.forEach(function (s) { duo.classList.toggle("is-" + s, s === state); });
+      duoTabs.forEach(function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-state") === state)); });
+      duoSteps.forEach(function (st) { st.classList.toggle("is-on", st.getAttribute("data-state") === state); });
+      callouts.forEach(function (c) { c.classList.toggle("is-on", c.getAttribute("data-for") === state); });
+    };
+    duoTabs.forEach(function (b) { b.addEventListener("click", function () { duoManual = true; setDuoState(b.getAttribute("data-state")); }); });
+    duoSteps.forEach(function (st) { st.addEventListener("click", function () { duoManual = true; setDuoState(st.getAttribute("data-state")); }); });
+    setDuoState("phone");
+    // auto-cycle once when the stage scrolls into view (until the person takes over)
+    var cycled = false;
+    var io = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting && !cycled) {
+        cycled = true;
+        var i = 0;
+        var t = setInterval(function () {
+          if (duoManual) { clearInterval(t); return; }
+          i = (i + 1) % duoOrder.length;
+          setDuoState(duoOrder[i]);
+          if (i === 0) clearInterval(t);
+        }, 2600);
+      }
+    }, { threshold: 0.5 });
+    io.observe(duo);
+  }
+
   /* ---------- mailto forms ---------- */
   var form = document.getElementById("support-form");
   if (form) {
