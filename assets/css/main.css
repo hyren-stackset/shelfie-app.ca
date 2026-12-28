@@ -444,6 +444,8 @@ section{position:relative}
 .sec-grid{display:grid;gap:3rem;align-items:start}
 @media(min-width:1024px){.sec-grid{grid-template-columns:.9fr 1.1fr;gap:4rem}}
 .sec-sticky{position:sticky;top:calc(var(--nav-h) + 2rem)}
+/* one column: a sticky diagram would show through behind the cards */
+@media(max-width:1023px){.sec-sticky{position:static}}
 .arch{position:relative;border-radius:var(--r-lg);padding:1.5rem;background:#0b0b0d;border:1px solid var(--dark-line);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.76rem;color:#ddd;overflow:hidden}
 .arch .lane{display:grid;gap:.6rem;margin-bottom:1rem}
 .arch .box{border-radius:.7rem;padding:.7rem .85rem;border:1px solid rgba(255,255,255,.18);background:#141414;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
@@ -545,6 +547,8 @@ section{position:relative}
 .toc a{color:var(--muted);transition:color .25s}.toc a:hover{color:var(--brand)}
 .legal-grid{display:grid;gap:3rem}
 @media(min-width:1024px){.legal-grid{grid-template-columns:14rem 1fr}}
+/* one column: the sticky contents list would lie over the text */
+@media(max-width:1023px){.toc{display:none}}
 
 /* ---------- page hero ---------- */
 .page-hero{padding-top:calc(var(--nav-h) + clamp(4rem,10vw,7rem));padding-bottom:clamp(2.5rem,6vw,4rem);position:relative;overflow:hidden}
